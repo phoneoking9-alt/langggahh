@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    /* Body & background */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Intro overlay */
+    #intro {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(255,182,193,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 10;
+      cursor: pointer;
+      animation: fadeIn 1s ease;
+    }
+
+    #intro h1 {
+      font-family: 'Playfair Display', serif;
+      color: #ff4d6d;
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    #intro p {
+      color: #ff4d6d;
+      font-size: 18px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0;}
+      to {opacity:1;}
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: rgba(255, 77, 109, 0.4);
+      font-size: 20px;
+      animation: float 6s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Card */
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 45px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      width: 380px;
+      animation: fadeIn 1s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      color: #ff4d6d;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.5);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.12);
+      box-shadow: 0 12px 25px rgba(255, 77, 109, 0.7);
+    }
+
+    #noBtn {
+      background-color: #f1f1f1;
+      color: #555;
+      position: relative;
+    }
+
+    .letter {
+      margin-top: 30px;
+      font-size: 15px;
+      color: #ff4d6d;
+      text-align: left;
+      display: none;
+      white-space: pre-line;
+      line-height: 1.6;
+      animation: fadeIn 1s ease;
+      border-top: 1px dashed #ffb6c1;
+      padding-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro overlay -->
+  <div id="intro">
+    <h1>Tap anywhere to begin 💖</h1>
+    <p>Then something special will happen 🥰</p>
+  </div>
+
+  <!-- Floating hearts -->
+  <script>
+    for (let i = 0; i < 15; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDelay = Math.random() * 5 + "s";
+      heart.style.fontSize = Math.random() * 15 + 15 + "px";
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <!-- Card -->
+  <div class="card">
+    <h1 id="question">Will you be my Valentine? 💘</h1>
+
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😭</button>
+
+    <div class="letter" id="letter"></div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+      <source src="panata.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    const intro = document.getElementById("intro");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const letter = document.getElementById("letter");
+    const question = document.getElementById("question");
+    const music = document.getElementById("bgMusic");
+
+    const loveText = `
+Hi langg 💕
+
+I just want you to know how special you are to me. Every little thing you do makes my days brighterand my heart happier.
+
+as im typing this, dlli nako ma pugngan na mo hilak haha nindot na kay that means na love kaayo tika,
+sorry if kani ra akong ma mabuhat for now pero promise nako na mo bawi jud ko langg, pllsss be patience lang sa akoa langg haaa
+
+thank you sa tanan langg, appriciate nako tanan effort nimo from flowers to cakes and even pag byaheon ko nimo sa balay to spend a short time lang,
+dili man nako ma ingon pero happy na kaayo ko ana
+
+I want you to know everytime mo tanaw kos mata nimo, I see a future with you thats why usahay mag tanga rako mag tanaw sa imoha ug unta maka create pata og more memories together, 
+
+somethimes i feel bad sa akong sarili kay murag dili nako mapantayan imong effort na ginahatag sa akoa huhu maong swerte kaayo ko nimo langg,
+
+Thank you kay ako imong gi pili langg unta dili ka ma pulan nako, I love you alwayss langgg 💖
+`;
+
+    let index = 0;
+
+    // Hide intro and start music on first tap
+    intro.addEventListener("click", () => {
+      intro.style.display = "none";
+      music.play();
+    });
+
+    // No button movement
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // Yes button behavior
+    yesBtn.addEventListener("click", () => {
+      question.innerText = "YAY!!! 💕🥰";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      letter.style.display = "block";
+      typeLetter();
+    });
+
+    function typeLetter() {
+      if (index < loveText.length) {
+        letter.innerHTML += loveText.charAt(index);
+        index++;
+        setTimeout(typeLetter, 60);
+      }
+    }
+  </script>
+
+</body>
+</html>
